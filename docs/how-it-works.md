@@ -2,7 +2,7 @@
 
 Thermo Table Bot is structured as a scientific calculation system with a Telegram interface on top.
 
-The user interacts with the bot through Telegram, while the underlying system handles state identification, data selection, interpolation, thermodynamic calculations and psychrometric relationships.
+The user interacts with the bot through Telegram, while the underlying system handles state identification, data selection, interpolation, thermodynamic calculations, psychrometric relationships and combustion-table property evaluation.
 
 ---
 
@@ -16,7 +16,7 @@ The system can be represented by the following logical layers:
       ↓
     Calculation Workflow
       ↓
-    Thermodynamic Engine / Psychrometric Engine
+    Thermodynamic / Psychrometric / Combustion Table Modules
       ↓
     Scientific Data Layer
       ↓
@@ -41,10 +41,12 @@ Through the bot, the user can:
 - Receive calculated properties
 - View information about the calculation method
 - View the reference data used for the result
+- Explore saturation-property details for applicable solved states
+- Select a chemical species and temperature for combustion-table calculations
 
 The Telegram interface is separated conceptually from the scientific calculation logic.
 
-This allows the thermodynamic and psychrometric engines to remain focused on scientific calculations rather than user-interface behavior.
+This allows the scientific calculation modules to remain focused on scientific calculations rather than user-interface behavior.
 
 ---
 
@@ -121,6 +123,14 @@ See:
 
 ---
 
+## Combustion table module
+
+The dedicated combustion workflow is distinct from the two-independent-property thermodynamic state calculation. Select a species, enter a temperature in kelvin, and receive molar properties from Table A.9 by direct lookup or linear interpolation within the supported range.
+
+See [Combustion Table Properties](./combustion.md).
+
+---
+
 ## Scientific data layer
 
 Thermodynamic calculations depend on structured scientific property data.
@@ -135,6 +145,7 @@ Depending on the substance and state, the system may need data associated with:
 - Refrigerant properties
 - Gas properties
 - Humid-air relationships
+- Combustion-table species properties
 
 The internal production datasets are not publicly distributed in this repository.
 
@@ -247,6 +258,7 @@ Depending on the calculation, the output may contain:
 - Vapor quality, where applicable
 - Reference-table information
 - Calculation or interpolation method
+- Saturated-liquid, liquid-to-vapor difference and saturated-vapor properties on demand for applicable states
 
 The intention is not only to return a number, but also to provide enough context for the user to understand how the state was evaluated.
 

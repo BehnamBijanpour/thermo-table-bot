@@ -2,7 +2,7 @@
 
 This page presents representative calculation workflows for Thermo Table Bot.
 
-The examples are intended to demonstrate how thermodynamic and psychrometric states are handled conceptually.
+The examples are intended to demonstrate how thermodynamic and psychrometric states and combustion-table properties are handled conceptually.
 
 Numerical values shown in simplified examples are illustrative and should not be interpreted as the internal production dataset used by Thermo Table Bot.
 
@@ -413,6 +413,18 @@ Conceptually:
     Reject unsupported state
 
 Returning an error is preferable to generating a numerical result from an inconsistent state.
+
+---
+
+## Example 15 — Interactive saturation-property details
+
+For a supported saturated state, select `h` below the result. The bot displays `h_f`, `h_fg` and `h_g` at the solved saturation condition. The same interaction is available for `v`, `u` and `s`. There is no need to solve the original state twice using quality 0 and 1.
+
+## Example 16 — Combustion-table properties
+
+Select the combustion module, choose a supported species (for example, molecular oxygen), and enter a temperature in kelvin. The bot reports the molar mass, standard formation enthalpy, molar enthalpy change from 298 K, molar enthalpy including formation, standard molar entropy, reference table and calculation method. Values at intermediate temperatures are evaluated using linear interpolation, where supported.
+
+See [Combustion Table Properties](./combustion.md).
 
 ---
 

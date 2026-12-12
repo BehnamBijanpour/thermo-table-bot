@@ -6,11 +6,11 @@ This page answers common questions about Thermo Table Bot, its scientific scope,
 
 ## What is Thermo Table Bot?
 
-Thermo Table Bot is a scientific thermodynamics and psychrometrics tool developed by B-Logic and available through Telegram.
+Thermo Table Bot is a scientific thermodynamics, psychrometrics and combustion-property tool developed by B-Logic and available through Telegram.
 
 It is designed to reduce repetitive work involving thermodynamic property tables, interpolation, state identification and humid-air calculations.
 
-The user provides supported state information, and the system evaluates the corresponding thermodynamic or psychrometric properties.
+The user provides supported state information, and the system evaluates the corresponding thermodynamic, psychrometric or combustion-table properties.
 
 ---
 
@@ -177,6 +177,14 @@ Vapor quality is not an ordinary property of compressed-liquid or superheated-va
 
 ---
 
+## Can I view saturated-liquid and saturated-vapor properties separately?
+
+Yes. After a saturated-state result, select one of the four property buttons (`v`, `u`, `h`, `s`) to see the saturated-liquid value, the liquid-to-vapor difference and the saturated-vapor value at the solved saturation condition. Exact source entries retain their tabulated precision; interpolated values follow consistent display precision.
+
+See [Thermodynamic Properties](./thermodynamic-properties.md#interactive-saturation-property-view).
+
+---
+
 ## Why are pressure and temperature sometimes not enough?
 
 For a simple compressible substance, two independent intensive properties can generally define the state.
@@ -209,6 +217,14 @@ Supported psychrometric quantities include properties such as:
 See:
 
 [Psychrometrics](./psychrometrics.md)
+
+---
+
+## Does the bot support combustion tables?
+
+Yes. Version 2.0.0 includes a separate Table A.9 module for twelve chemical species. Select the species and enter the temperature in kelvin to obtain molar mass, standard formation enthalpy, sensible enthalpy change relative to 298 K, molar enthalpy including formation and standard molar entropy. This does not solve complete combustion reactions.
+
+See [Combustion Table Properties](./combustion.md).
 
 ---
 
@@ -279,7 +295,7 @@ Validation reduces the probability of errors but does not remove the need for en
 
 ## How has the system been validated?
 
-The validated project snapshot documented by this repository reported:
+The initial v1.0.0 validated project snapshot reported:
 
 | Validation category | Result |
 |---|---:|
@@ -289,7 +305,7 @@ The validated project snapshot documented by this repository reported:
 | Stress-test cases | `10,000 / 10,000 passed` |
 | Scientific invariant failures | `0` |
 
-These results describe tested behavior in the validated project snapshot and are not a guarantee that every possible input or future version is error-free.
+The newer combustion and saturation-property features were covered by targeted v2.0.0 checks. These historical results describe tested behavior in the original validated project snapshot and are not a guarantee that every possible input or future version is error-free.
 
 See:
 
@@ -379,7 +395,7 @@ Displaying additional digits cannot create information that was not present in t
 
 Not necessarily.
 
-Thermo Table Bot focuses on thermodynamic property evaluation and psychrometric calculations.
+Thermo Table Bot focuses on thermodynamic property evaluation, psychrometric calculations and combustion-table property calculations.
 
 A complete engineering problem may still require:
 

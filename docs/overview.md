@@ -1,6 +1,6 @@
 # Project Overview
 
-Thermo Table Bot is a scientific thermodynamics and psychrometrics tool developed by **B-Logic** and made available through Telegram.
+Thermo Table Bot is a scientific thermodynamics, psychrometrics and combustion-property tool developed by **B-Logic** and made available through Telegram.
 
 The project is designed to reduce repetitive thermodynamic table work while keeping the user focused on the engineering problem itself.
 
@@ -52,9 +52,11 @@ Thermo Table Bot currently provides functionality for:
 - Saturation-state calculations
 - Two-phase calculations
 - Vapor-quality calculations
+- Interactive saturation-property details
 - Refrigerant property calculations
 - Engineering-gas property calculations
 - Humid-air psychrometric calculations
+- Combustion-table molar properties for 12 chemical species
 - Scientific input validation
 - Physical consistency checking
 - Reference and calculation-method reporting
@@ -123,6 +125,7 @@ The public system concept can be represented as:
     ┌───────────────────────────────┐
     │ Thermodynamic Engine          │
     │ Psychrometric Engine          │
+    │ Combustion Table Module       │
     └───────────────────────────────┘
       ↓
     Scientific Data Layer
@@ -242,6 +245,16 @@ See:
 
 ---
 
+## Combustion tables
+
+A dedicated combustion module provides molar property evaluation for 12 chemical species using Table A.9 of *Fundamentals of Thermodynamics*, 8th Edition.
+
+Select a species and enter a temperature in kelvin to obtain molar mass, standard enthalpy of formation at 298 K, sensible molar enthalpy change relative to 298 K, molar enthalpy including formation, and standard molar entropy at 100 kPa. The result identifies the reference table and whether direct lookup or linear interpolation was used.
+
+See [Combustion Table Properties](./combustion.md).
+
+---
+
 ## Scientific data
 
 Thermodynamic calculations depend on structured scientific property data.
@@ -271,7 +284,7 @@ Thermo Table Bot is developed as scientific software rather than as a simple num
 
 The project includes multiple forms of testing and scientific validation.
 
-The validated project snapshot documented by this repository reported:
+The initial v1.0.0 validated project snapshot reported:
 
 | Validation category | Result |
 |---|---:|
@@ -318,6 +331,8 @@ A result may include:
 - Reference-table information
 - Calculation method
 - Interpolation information
+- Interactive saturation-property details for applicable saturated states
+- Species-specific molar properties in combustion mode
 
 This helps the user understand how the state was evaluated rather than receiving an unexplained number.
 
@@ -372,7 +387,7 @@ Thermo Table Bot is not intended to be:
 - A substitute for engineering judgment
 - The sole authority for safety-critical engineering decisions
 
-Its primary role is thermodynamic and psychrometric property evaluation within the documented scientific scope.
+Its primary role is thermodynamic, psychrometric and combustion-table property evaluation within the documented scientific scope.
 
 ---
 
@@ -421,7 +436,7 @@ Thermo Table Bot is an actively maintained scientific software project.
 
 Its scientific capabilities, validation process, documentation and user experience may continue to evolve.
 
-Public documentation can be updated as supported behavior changes.
+The current public release is v2.0.0. Public documentation can be updated as supported behavior changes.
 
 ---
 
@@ -437,6 +452,7 @@ The main technical documentation is organized as follows:
 | [Region Detection](./region-detection.md) | Thermodynamic state classification |
 | [Interpolation](./interpolation.md) | One-dimensional and two-dimensional interpolation |
 | [Psychrometrics](./psychrometrics.md) | Humid-air calculations |
+| [Combustion Table Properties](./combustion.md) | Molar properties of selected chemical species |
 | [Examples](./examples.md) | Representative calculation workflows |
 | [Validation](./validation.md) | Testing and scientific validation |
 | [Limitations](./limitations.md) | Scientific and numerical boundaries |

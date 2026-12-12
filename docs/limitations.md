@@ -1,6 +1,6 @@
 # Limitations
 
-Thermo Table Bot is designed to automate thermodynamic property evaluation and psychrometric calculations within its supported scientific scope.
+Thermo Table Bot is designed to automate thermodynamic property evaluation, psychrometric calculations and combustion-table properties within its supported scientific scope.
 
 Like any scientific software, it has defined boundaries.
 
@@ -275,9 +275,17 @@ Thermo Table Bot provides property information; it does not replace a complete p
 
 ---
 
+## Combustion module scope
+
+The separate combustion-table module supports only the twelve documented species from Table A.9 and temperatures within the supported table range. It does not extrapolate outside the available data, provide Table A.10, solve reaction equilibria, balance chemical reactions or predict complete combustion processes. Standard molar entropy at 100 kPa is not the entropy of an arbitrary reacting mixture.
+
+See [Combustion Table Properties](./combustion.md).
+
+---
+
 ## Property calculation is not system simulation
 
-Thermo Table Bot evaluates thermodynamic and psychrometric properties.
+Thermo Table Bot evaluates thermodynamic, psychrometric and combustion-table properties.
 
 It is not a general-purpose simulator for complete engineering equipment or processes.
 

@@ -201,6 +201,14 @@ This avoids introducing unnecessary numerical operations when an exact tabulated
 
 ---
 
+## Exact and interpolated saturation-property displays
+
+When the solved saturation condition corresponds to an exact source entry, the saturated-liquid and saturated-vapor values retain their tabulated precision. When the state requires interpolation, the displayed saturation properties use consistent property-specific rounding without changing the internal calculation precision.
+
+The combustion-table module also uses exact lookup or one-dimensional linear interpolation for temperature-dependent molar values. See [Combustion Table Properties](./combustion.md).
+
+---
+
 ## Range checking
 
 Interpolation is intended for states located between supported data points.

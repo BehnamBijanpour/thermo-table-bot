@@ -10,7 +10,7 @@ This page summarizes the public validation evidence for the current documented s
 
 ## Validation summary
 
-The validated project snapshot used for this documentation reported:
+The original v1.0.0 validated project snapshot reported:
 
 | Validation category | Result |
 |---|---:|
@@ -23,6 +23,19 @@ The validated project snapshot used for this documentation reported:
 These results describe the validated project snapshot and should not be interpreted as a claim that scientific software can never contain defects.
 
 Validation reduces risk; it does not eliminate the need for engineering judgment.
+
+---
+
+## v2.0.0 targeted validation
+
+The second public release was checked against the additional user-facing calculation paths:
+
+- Exact combustion-table lookup and intermediate-temperature linear interpolation across the twelve supported species.
+- Saturation-property views across supported phase-change fluids, including saturated-liquid and saturated-vapor boundaries and interpolated states.
+- Correct presentation of exact tabulated values and consistent precision for calculated saturation values, including states determined from supported input pairs other than pressure/quality or temperature/quality.
+- Rejection of unsupported combustion temperatures and preservation of the distinction between exact lookup and interpolation.
+
+The above describes the targeted update validation. The historical v1.0.0 figures are retained as evidence for their original snapshot, not represented as a new full-suite run. These checks do not imply universal scientific accuracy or eliminate the need for independent verification.
 
 ---
 
@@ -58,7 +71,7 @@ For this reason, the validation process includes both software-oriented tests an
 
 ## Automated test suite
 
-The validated project snapshot reported:
+The validated v1.0.0 project snapshot reported:
 
 `412 passed`
 
@@ -74,7 +87,7 @@ The purpose of these tests is to detect unintended changes in calculation behavi
 
 Thermodynamic calculations are protected by regression testing.
 
-The validated snapshot reported:
+The validated v1.0.0 snapshot reported:
 
 `118 / 118 thermodynamic regression cases passed`
 
@@ -104,7 +117,7 @@ This helps detect unintended changes before deployment.
 
 The psychrometric engine is validated separately from the ordinary thermodynamic property-table workflow.
 
-The validated project snapshot reported:
+The validated v1.0.0 project snapshot reported:
 
 `14,000 / 14,000 psychrometric pair evaluations passed`
 
@@ -149,7 +162,7 @@ At saturation, the relevant psychrometric properties should approach their physi
 
 A scientific invariant is a relationship or condition that should remain true when the calculated state is physically valid within the supported model.
 
-The validated project snapshot reported:
+The validated v1.0.0 project snapshot reported:
 
 `0 scientific invariant failures`
 
@@ -257,7 +270,7 @@ This is especially important because a numerically valid interpolation using the
 
 ## Stress testing
 
-The validated project snapshot reported:
+The validated v1.0.0 project snapshot reported:
 
 `10,000 / 10,000 stress-test cases passed`
 

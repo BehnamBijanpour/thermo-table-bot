@@ -222,6 +222,20 @@ This state represents vapor at the point where condensation can begin.
 
 ---
 
+## Interactive saturation-property view
+
+After a supported state is identified as saturated liquid, a two-phase mixture, or saturated vapor, the result provides four property buttons: `v`, `u`, `h`, and `s`.
+
+For the selected property $y$, the view reports the saturated-liquid value $y_f$, the liquid-to-vapor difference $y_{fg}$, and the saturated-vapor value $y_g$ at the same equilibrium temperature and pressure as the solved state. This applies whether saturation was established directly from pressure or temperature and quality, or from another supported input pair.
+
+The original calculated state remains visible. The user does not need to repeat the calculation at quality 0 and quality 1.
+
+For exact table entries, source values retain their tabulated precision; calculated or interpolated values are presented using consistent property-specific display precision. Display rounding does not alter the underlying calculation. Where table values are independently rounded, their displayed components may not satisfy every identity to the last digit.
+
+The view is not offered for compressed-liquid, superheated-vapor, or ideal-gas states.
+
+---
+
 ## Property combinations
 
 Different combinations of known properties may require different calculation paths.

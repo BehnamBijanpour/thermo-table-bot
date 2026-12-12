@@ -85,6 +85,12 @@ For more information, see:
 
 ---
 
+## Combustion species
+
+The separate combustion-table module supports twelve chemical species from Table A.9. These species are not additions to the eight thermodynamic working fluids above. See [Combustion Table Properties](./combustion.md).
+
+---
+
 ## Property availability
 
 Not every property combination is necessarily available for every substance or thermodynamic region.
