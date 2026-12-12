@@ -5,11 +5,11 @@
 <h1 align="center">Thermo Table Bot</h1>
 
 <p align="center">
-  <strong>Thermodynamic property evaluation, interpolation and psychrometric calculations — directly in Telegram.</strong>
+  <strong>Thermodynamic properties, interpolation, psychrometrics and combustion tables — directly in Telegram.</strong>
 </p>
 
 <p align="center">
-  A scientific thermodynamics and psychrometrics tool by <strong>B-Logic</strong>.
+  A scientific thermodynamics, psychrometrics and combustion-property tool by <strong>B-Logic</strong>.
 </p>
 
 <p align="center">
@@ -17,17 +17,18 @@
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="./docs/overview.md"><strong>Documentation</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
-  <a href="https://github.com/BehnamBijanpour/thermo-table-bot/releases/tag/v1.0.0"><strong>v1.0.0 Release</strong></a>
+  <a href="https://github.com/BehnamBijanpour/thermo-table-bot/releases"><strong>Releases</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="https://b-logic.me/"><strong>B-Logic</strong></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.0.0-brightgreen" alt="Version v1.0.0">
+  <img src="https://img.shields.io/badge/Version-v2.0.0-brightgreen" alt="Version v2.0.0">
   <img src="https://img.shields.io/badge/Status-Stable-brightgreen" alt="Stable">
   <img src="https://img.shields.io/badge/Thermodynamics-Scientific%20Tool-blue" alt="Thermodynamics">
   <img src="https://img.shields.io/badge/Psychrometrics-Supported-blue" alt="Psychrometrics">
   <img src="https://img.shields.io/badge/Fluids-8-blue" alt="8 Supported Fluids">
+  <img src="https://img.shields.io/badge/Combustion-12%20Species-blue" alt="12 Combustion Species">
 </p>
 
 > **Public documentation repository**  
@@ -41,7 +42,7 @@ Thermo Table Bot is designed to automate the repetitive numerical work involved 
 
 Instead of manually navigating multiple property tables, identifying the correct thermodynamic region and repeatedly performing interpolation, users can provide supported state information and let the system handle the property-evaluation workflow.
 
-The project combines a Telegram interface with thermodynamic and psychrometric calculation systems, structured scientific data, region detection, interpolation and scientific validation.
+The project combines a Telegram interface with thermodynamic, psychrometric and combustion-property calculation modes, structured scientific data, region detection, interpolation and scientific validation.
 
 ---
 
@@ -56,9 +57,11 @@ Thermo Table Bot supports:
 - Saturation-state calculations
 - Two-phase liquid-vapor calculations
 - Vapor-quality calculations
+- Interactive saturated-liquid and saturated-vapor property details
 - Refrigerant property calculations
 - Engineering-gas property calculations
 - Humid-air psychrometric calculations
+- Combustion-table molar properties for 12 chemical species
 - Scientific input validation
 - Physical consistency checking
 - Reference and calculation-method reporting
@@ -171,6 +174,14 @@ See [Interpolation](./docs/interpolation.md).
 
 ---
 
+## Saturation-property details
+
+For supported saturation states, four interactive buttons (`v`, `u`, `h`, and `s`) display the saturated-liquid value, liquid-to-vapor difference and saturated-vapor value at the solved state. Exact tabulated values retain their source precision; interpolated values use consistent display precision.
+
+See [Thermodynamic Properties](./docs/thermodynamic-properties.md#interactive-saturation-property-view).
+
+---
+
 ## Psychrometrics
 
 Thermo Table Bot includes a dedicated humid-air calculation system.
@@ -190,11 +201,21 @@ See [Psychrometrics](./docs/psychrometrics.md).
 
 ---
 
+## Combustion tables
+
+A dedicated combustion module provides molar property evaluation for 12 chemical species using Table A.9 of *Fundamentals of Thermodynamics*, 8th Edition.
+
+Select a species and enter a temperature in kelvin to obtain molar mass, standard enthalpy of formation at 298 K, sensible molar enthalpy change relative to 298 K, molar enthalpy including formation, and standard molar entropy at 100 kPa. The result identifies the reference table and whether direct lookup or linear interpolation was used.
+
+See [Combustion Table Properties](./docs/combustion.md).
+
+---
+
 ## Validation
 
 Thermo Table Bot is developed as scientific software, with testing extending beyond the Telegram interface.
 
-The validated project snapshot documented in this repository reported:
+The initial v1.0.0 validated project snapshot reported:
 
 | Validation category | Result |
 |---|---:|
@@ -205,6 +226,8 @@ The validated project snapshot documented in this repository reported:
 | Scientific invariant failures | **0** |
 
 These results provide evidence for the tested project snapshot. They should not be interpreted as a guarantee that every possible state, input or future version is error-free.
+
+The v2.0.0 update includes targeted validation of combustion-table lookups, linear interpolation and saturation-property presentation, including exact and interpolated states. The historical results above are not presented as newly repeated v2.0.0 tests.
 
 Read the validation methodology and scope in [Validation](./docs/validation.md).
 
@@ -223,6 +246,7 @@ The technical documentation is organized in the [`docs`](./docs) directory.
 | [Region Detection](./docs/region-detection.md) | Thermodynamic state classification |
 | [Interpolation](./docs/interpolation.md) | One-dimensional and two-dimensional interpolation |
 | [Psychrometrics](./docs/psychrometrics.md) | Humid-air property calculations |
+| [Combustion Table Properties](./docs/combustion.md) | Table A.9, species and molar thermodynamic properties |
 | [Examples](./docs/examples.md) | Representative calculation workflows |
 | [Validation](./docs/validation.md) | Testing and scientific validation |
 | [Limitations](./docs/limitations.md) | Scientific and numerical boundaries |
@@ -238,7 +262,8 @@ The technical documentation is organized in the [`docs`](./docs) directory.
 | [CITATION.cff](./CITATION.cff) | Citation metadata for academic and educational use |
 | [REFERENCES.md](./REFERENCES.md) | Scientific references and data provenance |
 | [LICENSE.md](./LICENSE.md) | Repository license and usage notice |
-| [v1.0.0 Release](https://github.com/BehnamBijanpour/thermo-table-bot/releases/tag/v1.0.0) | Initial stable, feature-complete release |
+| [Releases](https://github.com/BehnamBijanpour/thermo-table-bot/releases) | Public release announcements |
+| [v1.0.0 Release](https://github.com/BehnamBijanpour/thermo-table-bot/releases/tag/v1.0.0) | Initial stable release |
 
 ---
 
@@ -256,6 +281,8 @@ The documentation contains representative workflows covering topics such as:
 - One-dimensional interpolation
 - Two-dimensional interpolation
 - Psychrometric calculations
+- Interactive saturation-property details
+- Combustion-table property evaluation
 - Invalid and unsupported states
 
 See [Examples](./docs/examples.md).
@@ -278,7 +305,7 @@ The tool handles repetitive numerical work so the user can return to the enginee
 
 ## Scientific scope
 
-Thermo Table Bot evaluates thermodynamic and psychrometric properties within its documented scientific scope.
+Thermo Table Bot evaluates thermodynamic, psychrometric and combustion-table properties within its documented scientific scope.
 
 It is not a complete simulator for engineering equipment, thermodynamic cycles, CFD, heat transfer or other multiphysics systems.
 
@@ -322,13 +349,11 @@ This repository is intended for:
 
 ## Project status
 
-**Stable / Feature-complete**
+**Stable — v2.0.0**
 
-Thermo Table Bot reached its intended final feature set with version `1.0.0`, released on **September 9, 2026**.
+Following the initial stable release of September 9, 2026, version `2.0.0` introduces interactive saturation-property details and combustion-table calculations. The public documentation and project citation have been updated on **December 12, 2026**.
 
-No additional product features are currently planned.
-
-Future updates, if required, will focus on maintenance, scientific corrections, reliability, compatibility and documentation rather than feature expansion.
+The project remains actively maintained, with an emphasis on scientific accuracy, reliability and usability.
 
 See [CHANGELOG.md](./CHANGELOG.md) for the public release history.
 

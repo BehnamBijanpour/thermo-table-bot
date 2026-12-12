@@ -8,13 +8,43 @@ The production source code and internal development history remain private.
 
 ---
 
+## [2.0.0] - 2026-12-12
+
+**Second public release**
+
+### Interactive saturation-property details
+
+- Four property buttons (`v`, `u`, `h`, `s`) are available for supported saturation-state results.
+- View saturated-liquid, liquid-to-vapor difference and saturated-vapor values at the solved state without performing another calculation.
+- Exact table values retain their source precision; calculated and interpolated values follow consistent property-specific display precision.
+
+### Combustion tables
+
+- Dedicated Table A.9 module based on *Fundamentals of Thermodynamics*, 8th Edition, by Borgnakke and Sonntag.
+- Twelve supported chemical species.
+- Temperature-based molar-property evaluation: molar mass, standard formation enthalpy at 298 K, sensible enthalpy change relative to 298 K, total molar enthalpy including formation and standard molar entropy at 100 kPa.
+- Direct table lookup or linear interpolation; no extrapolation beyond supported data.
+- Reference table and calculation method are shown with each result.
+
+### User experience and validation
+
+- Updated guidance, introductory text and project information.
+- Targeted validation of exact and interpolated combustion states, saturation-property displays and the corrected display precision.
+- Updated scientific documentation and citation information.
+
+The initial v1.0.0 validation results remain documented separately. The production source code, datasets and infrastructure are proprietary and are not distributed with this release.
+
+See [Combustion Table Properties](./docs/combustion.md), [Thermodynamic Properties](./docs/thermodynamic-properties.md) and [Validation](./docs/validation.md).
+
+---
+
 ## [1.0.0] - 2026-09-09
 
 **Initial stable release**
 
 Thermo Table Bot reached its intended feature-complete state with version `1.0.0`.
 
-This release represents the final planned feature set of the project. Future updates, if required, will focus on maintenance, scientific corrections, reliability and documentation rather than feature expansion.
+At the time of release, this represented the planned feature set of the project. Its capabilities were subsequently extended in v2.0.0.
 
 ### Thermodynamic capabilities
 
@@ -110,11 +140,9 @@ https://t.me/thermo_table_bot
 
 ## Release policy
 
-Version `1.0.0` represents the intended final feature set of Thermo Table Bot.
+Public versions document meaningful changes to product capabilities, scientific behavior and maintenance. Future releases may be issued for:
 
-No additional product features are currently planned.
-
-Future releases, if necessary, may be issued for:
+- New scientific capabilities and user-facing improvements
 
 - Scientific corrections
 - Bug fixes
@@ -133,7 +161,7 @@ Public releases use semantic versioning where appropriate:
 
 `MAJOR.MINOR.PATCH`
 
-For the current feature-complete project, future version changes are expected primarily to represent maintenance or corrective updates rather than planned feature development.
+Public release numbers represent documented product milestones and are distinct from private development builds.
 
 ---
 

@@ -64,6 +64,14 @@ The exact available regions and property combinations differ between substances.
 
 ---
 
+## Combustion-table reference
+
+Version 2.0.0 adds species-specific molar-property data from Table A.9 of the same primary thermodynamic reference (*Fundamentals of Thermodynamics*, 8th Edition, Borgnakke and Sonntag). It provides standard formation enthalpy at 298 K, temperature-dependent molar enthalpy change, standard molar entropy at 100 kPa, and molar mass. Species-specific enthalpy including formation is evaluated as the sum of the formation enthalpy and the sensible enthalpy change.
+
+The underlying table data remain private and are not reproduced in this repository. See [Combustion Table Properties](./docs/combustion.md).
+
+---
+
 ## Psychrometric methodology
 
 The psychrometric engine uses established moist-air engineering relations for quantities including:
